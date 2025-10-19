@@ -1,1 +1,4 @@
 project_id = "saizmuymguahktutvtha"
+
+[functions.generate-wellness-tips]
+verify_jwt = false

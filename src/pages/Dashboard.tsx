@@ -9,6 +9,10 @@ import MoodTracker from "@/components/MoodTracker";
 import MoodChart from "@/components/MoodChart";
 import ReflectionJournal from "@/components/ReflectionJournal";
 import AISuggestions from "@/components/AISuggestions";
+import BreathingExercise from "@/components/BreathingExercise";
+import MoodStreak from "@/components/MoodStreak";
+import WeeklySummary from "@/components/WeeklySummary";
+import GratitudePrompt from "@/components/GratitudePrompt";
 
 const Dashboard = () => {
   const [user, setUser] = useState<User | null>(null);
@@ -89,15 +93,23 @@ const Dashboard = () => {
 
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
+        {/* Top Stats Row */}
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-6">
+          <MoodStreak userId={user.id} />
+          <WeeklySummary userId={user.id} />
+          <GratitudePrompt />
+        </div>
+
+        {/* Main Content Grid */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {/* Mood Tracker */}
           <div className="lg:col-span-2">
             <MoodTracker userId={user.id} />
           </div>
 
-          {/* AI Suggestions */}
+          {/* Breathing Exercise */}
           <div>
-            <AISuggestions userId={user.id} />
+            <BreathingExercise />
           </div>
 
           {/* Mood Chart */}
@@ -105,8 +117,13 @@ const Dashboard = () => {
             <MoodChart userId={user.id} />
           </div>
 
-          {/* Reflection Journal */}
+          {/* AI Suggestions */}
           <div>
+            <AISuggestions userId={user.id} />
+          </div>
+
+          {/* Reflection Journal */}
+          <div className="lg:col-span-3">
             <ReflectionJournal userId={user.id} />
           </div>
         </div>
