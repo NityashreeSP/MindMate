@@ -2,9 +2,9 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { User } from "@supabase/supabase-js";
-import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { LogOut, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
+import Navbar from "@/components/Navbar";
 import MoodTracker from "@/components/MoodTracker";
 import MoodChart from "@/components/MoodChart";
 import ReflectionJournal from "@/components/ReflectionJournal";
@@ -66,30 +66,8 @@ const Dashboard = () => {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-gradient-calm">
-      {/* Header */}
-      <header className="bg-gradient-card border-b border-primary/10 shadow-soft">
-        <div className="container mx-auto px-4 py-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent">
-                MindMate
-              </h1>
-              <p className="text-sm text-muted-foreground mt-1">
-                Welcome back, {user.email?.split("@")[0]}
-              </p>
-            </div>
-            <Button
-              onClick={handleLogout}
-              variant="outline"
-              className="border-primary/20 hover:bg-primary/5"
-            >
-              <LogOut className="mr-2 h-4 w-4" />
-              Logout
-            </Button>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen bg-background">
+      <Navbar />
 
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">

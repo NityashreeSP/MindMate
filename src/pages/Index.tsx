@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Heart, Sparkles, TrendingUp, BookOpen } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import journalScene from "@/assets/journal-scene.jpg";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -17,7 +19,9 @@ const Index = () => {
   }, [navigate]);
 
   return (
-    <div className="min-h-screen bg-gradient-calm">
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      
       {/* Hero Section */}
       <div className="container mx-auto px-4 py-16">
         <div className="text-center space-y-8 max-w-3xl mx-auto">
@@ -47,7 +51,7 @@ const Index = () => {
           </Button>
 
           {/* Features */}
-          <div className="grid md:grid-cols-3 gap-6 mt-16">
+          <div className="grid md:grid-cols-3 gap-6 mt-16 mb-16">
             <div className="p-6 bg-gradient-card rounded-2xl shadow-soft border border-primary/10">
               <TrendingUp className="h-12 w-12 text-primary mx-auto mb-4" />
               <h3 className="font-semibold text-lg mb-2">Mood Tracking</h3>
@@ -71,6 +75,15 @@ const Index = () => {
                 Journal your thoughts and track your mental wellness journey
               </p>
             </div>
+          </div>
+
+          {/* Image Section */}
+          <div className="mt-16">
+            <img 
+              src={journalScene} 
+              alt="Wellness journaling" 
+              className="rounded-3xl shadow-glow mx-auto max-w-3xl w-full"
+            />
           </div>
         </div>
       </div>
