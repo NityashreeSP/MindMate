@@ -1,15 +1,17 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Heart, Moon, Sun, Menu, X, Home, BookOpen, Info, Settings, LayoutDashboard } from "lucide-react";
+import { Heart, Moon, Sun, Menu, X, Home, BookOpen, Info, Settings, LayoutDashboard, MessageCircle, LogOut } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { User } from "@supabase/supabase-js";
+import { useToast } from "@/hooks/use-toast";
 
 const Navbar = () => {
   const { theme, setTheme } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
+  const { toast } = useToast();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
 
@@ -27,11 +29,29 @@ const Navbar = () => {
 
   const isActive = (path: string) => location.pathname === path;
 
+  const handleLogout = async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      toast({
+        title: "Error",
+        description: "Failed to log out. Please try again.",
+        variant: "destructive",
+      });
+    } else {
+      toast({
+        title: "Logged out",
+        description: "You have been successfully logged out.",
+      });
+      navigate("/");
+    }
+  };
+
   const navLinks = [
     { path: "/", label: "Home", icon: Home },
     { path: "/about", label: "About", icon: Info },
     { path: "/resources", label: "Resources", icon: BookOpen },
     ...(user ? [{ path: "/dashboard", label: "Dashboard", icon: LayoutDashboard }] : []),
+    ...(user ? [{ path: "/chat", label: "Chat", icon: MessageCircle }] : []),
     ...(user ? [{ path: "/settings", label: "Settings", icon: Settings }] : []),
   ];
 
@@ -83,8 +103,17 @@ const Navbar = () => {
               )}
             </Button>
 
-            {/* Auth Button */}
-            {!user && (
+            {/* Auth Buttons */}
+            {user ? (
+              <Button
+                onClick={handleLogout}
+                variant="outline"
+                className="gap-2"
+              >
+                <LogOut className="h-4 w-4" />
+                Logout
+              </Button>
+            ) : (
               <Button
                 onClick={() => navigate("/auth")}
                 className="bg-gradient-primary hover:shadow-glow transition-all"
@@ -144,7 +173,19 @@ const Navbar = () => {
                 </Link>
               );
             })}
-            {!user && (
+            {user ? (
+              <Button
+                onClick={() => {
+                  handleLogout();
+                  setMobileMenuOpen(false);
+                }}
+                variant="outline"
+                className="w-full gap-2"
+              >
+                <LogOut className="h-5 w-5" />
+                Logout
+              </Button>
+            ) : (
               <Button
                 onClick={() => {
                   navigate("/auth");
